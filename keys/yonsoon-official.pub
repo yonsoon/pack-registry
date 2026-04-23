@@ -1,0 +1,8 @@
+PLACEHOLDER
+This file will be replaced with the actual base64 SPKI public key once
+yonsoon-desktop/scripts/setup-signing-keys.mjs has been run on a clean
+macOS host. The same base64 string also lives in
+apps/ui-tars/resources/trusted-publishers.json under publishers[].id ===
+"yonsoon-official". Until both files agree, the registry is in
+"signature pending" state and Yonsoon Desktop renders an Unverified
+shield on packs from this publisher.

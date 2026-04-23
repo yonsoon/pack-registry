@@ -1,0 +1,53 @@
+name: publish-pack
+
+on:
+  workflow_dispatch:
+    inputs:
+      pack_source:
+        description: 'Path to *-pack.json (relative to repo root) OR a GitHub raw URL'
+        required: true
+      version:
+        description: 'Override version (semver). Defaults to manifest.version.'
+        required: false
+      publisher:
+        description: 'Signing publisher id'
+        required: false
+        default: 'yonsoon-ci'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: install
+        run: npm ci || npm i
+      - name: publish
+        env:
+          YONSOON_SIGNING_KEY: ${{ secrets.PACK_SIGNING_KEY_B64 }}
+        run: |
+          set -euo pipefail
+          SOURCE="${{ inputs.pack_source }}"
+          # If the input is an https URL, download to a temp file first.
+          if [[ "$SOURCE" == http* ]]; then
+            curl -fsSL "$SOURCE" -o /tmp/pack-source.json
+            SOURCE=/tmp/pack-source.json
+          fi
+          ARGS=("$SOURCE" --publisher "${{ inputs.publisher }}")
+          if [[ -n "${{ inputs.version }}" ]]; then
+            ARGS+=(--version "${{ inputs.version }}")
+          fi
+          node scripts/publish-pack.mjs "${ARGS[@]}"
+      - name: commit & push
+        run: |
+          git config user.name 'yonsoon-bot'
+          git config user.email 'bot@yonsoon.ai'
+          git add packs/ index.json
+          git diff --cached --quiet && exit 0
+          git commit -m "publish: $(date -u +%FT%TZ)"
+          git push

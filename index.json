@@ -1,0 +1,21 @@
+{
+  "registryVersion": "1.0",
+  "updatedAt": "2026-04-24T00:00:00Z",
+  "publishers": [
+    {
+      "id": "yonsoon-official",
+      "name": "Yonsoon",
+      "url": "https://yonsoon.ai",
+      "role": "official",
+      "publicKey": ""
+    },
+    {
+      "id": "yonsoon-ci",
+      "name": "Yonsoon CI",
+      "url": "https://yonsoon.ai",
+      "role": "official",
+      "publicKey": ""
+    }
+  ],
+  "packs": []
+}

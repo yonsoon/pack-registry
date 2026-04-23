@@ -1,0 +1,20 @@
+{
+  "name": "@yonsoon/pack-registry",
+  "version": "0.1.0",
+  "description": "Public registry of signed Yonsoon Pack manifests.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "publish-pack": "node scripts/publish-pack.mjs",
+    "verify-pack": "node scripts/verify-pack.mjs",
+    "test": "node --test scripts/**/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "json-stable-stringify": "^1.1.1"
+  },
+  "license": "Apache-2.0"
+}
