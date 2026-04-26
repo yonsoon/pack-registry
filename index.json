@@ -1,21 +1,48 @@
 {
   "registryVersion": "1.0",
-  "updatedAt": "2026-04-24T00:00:00Z",
+  "updatedAt": "2026-04-26T09:22:07.161Z",
   "publishers": [
     {
       "id": "yonsoon-official",
       "name": "Yonsoon",
       "url": "https://yonsoon.ai",
       "role": "official",
-      "publicKey": ""
+      "publicKey": "oAFhwd+cuzEJUkR+xhFNyaDgwVJVzTUfzgsTSuSuYJE="
     },
     {
       "id": "yonsoon-ci",
       "name": "Yonsoon CI",
       "url": "https://yonsoon.ai",
       "role": "official",
-      "publicKey": ""
+      "publicKey": "e8JI5d9Ydfe3zUhAiFZ0PxoxwjE0gOQOSKBoT63RG7Q="
     }
   ],
-  "packs": []
+  "packs": [
+    {
+      "slug": "fenghua-beef-noodle",
+      "latestVersion": "0.1.0",
+      "publisherId": "yonsoon-official",
+      "title": "奉化牛肉面",
+      "category": "Ningbo Dining",
+      "description": "Store-level pack for Fenghua beef noodle shops. Surfaces a stable set of public tools (menu_list / store_info / wait_time_estimate / order_place) that any YWKSD-compatible customer agent can invoke after verifying the Ed25519 signature.",
+      "tags": [
+        "catering",
+        "ningbo",
+        "store-level",
+        "public-facing"
+      ],
+      "minDesktopVersion": "0.5.0",
+      "manifestUrl": "https://registry.yonsoon.ai/packs/fenghua-beef-noodle/v0.1.0/manifest.json",
+      "bundleUrl": null,
+      "publicEndpoint": "https://fenghua-niu.yonsoon.ai/mcp",
+      "publicTools": [
+        "menu_list",
+        "store_info",
+        "wait_time_estimate",
+        "order_place"
+      ],
+      "signed": true
+    }
+  ],
+  "publishRunId": "e3f8489c-bf95-42a2-a80e-db77f09142f0"
 }

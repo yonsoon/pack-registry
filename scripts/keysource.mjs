@@ -43,7 +43,20 @@ const fromKeychain = () => {
       ],
       { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' },
     );
-    return out.trim();
+    const value = out.trim();
+    // macOS `security -w` returns the raw password if it is printable, or
+    // a hex-encoded blob (no separators, even length, all [0-9a-f]) when
+    // the value contains non-printable bytes such as the newlines that
+    // exist inside PEM-encoded private keys.
+    if (/^[0-9a-fA-F]+$/.test(value) && value.length % 2 === 0) {
+      try {
+        const decoded = Buffer.from(value, 'hex').toString('utf8');
+        if (decoded.includes('-----BEGIN')) return decoded;
+      } catch {
+        /* fall through */
+      }
+    }
+    return value;
   } catch {
     return null;
   }

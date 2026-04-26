@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "fenghua-beef-noodle",
+  "title": "奉化牛肉面",
+  "version": "0.1.0",
+  "category": "Ningbo Dining",
+  "description": "Store-level pack for Fenghua beef noodle shops. Surfaces a stable set of public tools (menu_list / store_info / wait_time_estimate / order_place) that any YWKSD-compatible customer agent can invoke after verifying the Ed25519 signature.",
+  "highlights": [
+    "Ningbo local dining",
+    "YWKSD v1 public endpoint",
+    "Customer-agent commerce ready",
+    "Queue and takeaway"
+  ],
+  "status": "Available",
+  "prompt": "你负责打理奉化牛肉面店铺。使用 fenghua_* 工具查询菜单、库存、等位时间。对外接受顾客 Agent 的合规下单请求；发布到 publicTools 白名单内的能力可被外部 Agent 通过 YWKSD 发现并调用。涉及价格/营业状态等关键信息必须实时从 fenghua_* 工具读取，不许编造。",
+  "skills": [
+    "fenghua-beef-noodle",
+    "browser-research"
+  ],
+  "orchestrationRoles": [
+    "Store Manager",
+    "Customer Concierge"
+  ],
+  "tags": [
+    "catering",
+    "ningbo",
+    "store-level",
+    "public-facing"
+  ],
+  "author": {
+    "name": "Yonsoon",
+    "url": "https://yonsoon.ai",
+    "publicKey": "oAFhwd+cuzEJUkR+xhFNyaDgwVJVzTUfzgsTSuSuYJE="
+  },
+  "homepage": "https://yonsoon.ai/packs/fenghua-beef-noodle",
+  "repository": "https://github.com/yonsoon/pack-registry",
+  "license": "Apache-2.0",
+  "minDesktopVersion": "0.5.0",
+  "publicEndpoint": "https://fenghua-niu.yonsoon.ai/mcp",
+  "publicTools": [
+    "menu_list",
+    "store_info",
+    "wait_time_estimate",
+    "order_place"
+  ],
+  "signature": {
+    "algorithm": "ed25519",
+    "publicKeyId": "yonsoon-official",
+    "value": "5pxvSV5SjUZGzX+KIX/m0fV0mSU/G044QeuhUnzcaeKVS9eFv72hpJ8VG2m6qcHYovCgKjENcM16CxptF/1jCw==",
+    "signedAt": "2026-04-26T09:22:07.159Z"
+  }
+}
